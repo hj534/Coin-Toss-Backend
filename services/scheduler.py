@@ -52,9 +52,30 @@ DAILY_TOURNAMENT_ROUND_TIME_SECONDS = 60
 # Har daily tournament: naam, start ghanta (UTC), entry fee. Naam/waqt yahin se badlein.
 # Entry fee sirf 0, 1000, 2000 ya 3000 rakhein (rewards ka table inhi par bana hai).
 DAILY_TOURNAMENTS = [
-    {"name": "SILVER STRIKE OPEN",   "hour": 12, "entry_fee": 1000},
-    {"name": "GOLDEN STRIKE OPEN",   "hour": 16, "entry_fee": 2000},
-    {"name": "PLATINUM STRIKE OPEN", "hour": 20, "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 7,  "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 8,  "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 9,  "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 10, "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 11, "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 12, "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 13, "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 14, "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 15, "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 16, "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 17, "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 18, "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 19, "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 20, "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 21, "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 22, "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 23, "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 0,  "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 1,  "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 2,  "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 3,  "entry_fee": 3000},
+    {"name": "SILVER STRIKE OPEN",   "hour": 4,  "entry_fee": 1000},
+    {"name": "GOLDEN STRIKE OPEN",   "hour": 5,  "entry_fee": 2000},
+    {"name": "PLATINUM STRIKE OPEN", "hour": 6,  "entry_fee": 3000},
 ]
 DAILY_TOURNAMENT_FIRST_PLACE_PRIZES = {
     0: 500,
