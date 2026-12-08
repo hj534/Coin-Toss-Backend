@@ -389,6 +389,7 @@ async def _ensure_daily_tournaments():
                 entry_fee = config["entry_fee"]
                 start_at, end_at = _current_or_next_daily_window(config["hour"])
 
+                # naam + start_time dono se check, kyun ke har naam din mein 8 dafa aata hai
                 existing = await conn.fetchrow(
                     """
                     SELECT id
