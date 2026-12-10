@@ -390,4 +390,4 @@ def handle_webhook(event):
                     )
 
     else:
-        print("Unhandled Stripe session with unknown purpose.")
+        print("Unhandled Stripe session with unknown purpose")
