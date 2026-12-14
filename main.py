@@ -10,9 +10,8 @@ from routes.tournament_routes import service as tournament_service
 
 from services.db import init_db_pool, close_db_pool
 from services.scheduler import start_scheduler, stop_scheduler
-
 from routes.membership_routes import router as membership_router
-app.include_router(membership_router)
+
 
 app = FastAPI()
 app.add_middleware(
@@ -26,6 +25,9 @@ app.include_router(payment_router)
 app.include_router(websocket_router)
 app.include_router(stripe_redirects_router)
 app.include_router(tournament_routes_router)
+app.include_router(membership_router)  # Error here
+
+
 
 leaderboard_settlement_task: asyncio.Task | None = None
 
