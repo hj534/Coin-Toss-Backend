@@ -18,8 +18,8 @@ from datetime import datetime, timezone
 
 stripe.api_key = STRIPE_SECRET_KEY
 
-from routes.membership_routes import router as membership_router 
-app.include_router(membership_router)
+# from routes.membership_routes import router as membership_router 
+# app.include_router(membership_router)
 
 
 def _looks_like_placeholder_price(price_id):
