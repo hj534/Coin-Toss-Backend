@@ -14,6 +14,7 @@ from services.playfab_service import (
 )
 from services.websocket_instance import manager
 import asyncio
+from datetime import datetime, timezone
 
 stripe.api_key = STRIPE_SECRET_KEY
 
@@ -239,6 +240,53 @@ async def grant_membership_monthly_cash(playfab_id, membership_id, grant_key):
 
     except Exception as e:
         print(f"grant_membership_monthly_cash error: {e}")
+
+
+FREE_MEMBERSHIP_ID = "recruit"
+_not_recruit = set()  # (month, playfab_id): is mahine dobara check na karein
+
+
+def _current_month():
+    return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+async def grant_free_membership_cash(playfab_id):
+    """Recruit (free) ka monthly cash, har calendar month (UTC) mein sirf ek baar."""
+    if get_active_membership_id(playfab_id) != FREE_MEMBERSHIP_ID:
+        return
+    await grant_membership_monthly_cash(
+        playfab_id, FREE_MEMBERSHIP_ID, f"free:{playfab_id}:{_current_month()}"
+    )
+
+
+async def grant_due_free_membership_cash():
+    """Scheduler se: jin recruit players ko is mahine cash nahi mila unko do."""
+    month = _current_month()
+    rows = await get_pool().fetch(
+        """
+        SELECT DISTINCT g.playfab_id FROM membership_cash_grants g
+        WHERE g.membership_id = $1
+          AND NOT EXISTS (
+              SELECT 1 FROM membership_cash_grants m
+              WHERE m.grant_key = 'free:' || g.playfab_id || ':' || $2::text
+          )
+        """,
+        FREE_MEMBERSHIP_ID,
+        month,
+    )
+
+    for row in rows:
+        playfab_id = row["playfab_id"]
+        if (month, playfab_id) in _not_recruit:
+            continue
+
+        active = get_active_membership_id(playfab_id)
+        if active == FREE_MEMBERSHIP_ID:
+            await grant_membership_monthly_cash(
+                playfab_id, FREE_MEMBERSHIP_ID, f"free:{playfab_id}:{month}"
+            )
+        elif active:  # "" matlab error bhi ho sakta hai, agle tick par dobara
+            _not_recruit.add((month, playfab_id))
 
 
 def _get_subscription_metadata(invoice):

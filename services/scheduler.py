@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from services.db import get_pool
 from services.websocket_instance import manager
 from services.tournament_service import TournamentService
+from services.stripe_service import grant_due_free_membership_cash
 from config.events import TOURNAMENT_STARTED_EVENT, TOURNAMENT_COMPLETED_EVENT
 
 POLL_INTERVAL_SECONDS = 15
@@ -652,6 +653,7 @@ async def _loop():
         await _run_step("monthly", _ensure_monthly_tournament)
         await _run_step("bimonthly", _ensure_bimonthly_tournament)
         await _run_step("check_due", _check_due_tournaments)
+        await _run_step("free_membership_cash", grant_due_free_membership_cash)
         await asyncio.sleep(POLL_INTERVAL_SECONDS)
 
 
