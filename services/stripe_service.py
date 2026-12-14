@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 stripe.api_key = STRIPE_SECRET_KEY
 
-from membership_routes import router as membership_router 
+from routes.membership_routes import router as membership_router 
 app.include_router(membership_router)
 
 

@@ -9,7 +9,7 @@ from services.tournament_service import TournamentService
 from services.stripe_service import grant_due_free_membership_cash
 from config.events import TOURNAMENT_STARTED_EVENT, TOURNAMENT_COMPLETED_EVENT
 
-from membership_routes import routes as membership_router
+from routes.membership_routes import routes as membership_router
 app.include_router(membership_router)
 
 POLL_INTERVAL_SECONDS = 15
