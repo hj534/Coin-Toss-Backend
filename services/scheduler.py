@@ -12,7 +12,7 @@ from config.events import TOURNAMENT_STARTED_EVENT, TOURNAMENT_COMPLETED_EVENT
 from routes.membership_routes import router as membership_router
 
 POLL_INTERVAL_SECONDS = 15
-SCHEDULER_TIMEZONE = timezone.utc  # free aur daily ke ghante UTC mein hain
+SCHEDULER_TIMEZONE = ZoneInfo("America/New_York")  # free aur daily Eastern mein
 
 # Weekly / Monthly / Champion ka waqt Eastern mein (garmi-sardi ka farq khud sambhalta hai)
 EVENT_TIMEZONE = ZoneInfo("America/New_York")
@@ -52,7 +52,7 @@ DAILY_TOURNAMENT_SETS = 3
 DAILY_TOURNAMENT_CURRENCY_TYPE = "cash"
 DAILY_TOURNAMENT_ROUND_TIME_SECONDS = 60
 
-# Har daily tournament: naam, start ghanta (UTC), entry fee. Naam/waqt yahin se badlein.
+# Har daily tournament: naam, start ghanta (Eastern), entry fee. Naam/waqt yahin se badlein.
 # Entry fee sirf 0, 1000, 2000 ya 3000 rakhein (rewards ka table inhi par bana hai).
 DAILY_TOURNAMENTS = [
     {"name": "SILVER STRIKE OPEN",   "hour": 7,  "entry_fee": 1000},
